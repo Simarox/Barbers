@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>United Barbers | Fort Wayne, IN</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0D0D0D;
+      --charcoal:#1C1C1C;
+      --gold:    #C9973A;
+      --gold-lt: #E3B558;
+      --cream:   #F5F0E8;
+      --white:   #FFFFFF;
+      --gray:    #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,151,58,0.25);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-book {
+      background: var(--gold);
+      color: var(--black) !important;
+      padding: 8px 20px;
+      border-radius: 2px;
+      opacity: 1 !important;
+      font-weight: 700 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-book:hover { background: var(--gold-lt) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Striped pole accent */
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 80px,
+        rgba(201,151,58,0.03) 80px,
+        rgba(201,151,58,0.03) 160px
+      );
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 14vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .hero-title span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--gray);
+      margin-top: 20px;
+      max-width: 420px;
+    }
+
+    .hero-cta {
+      margin-top: 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border: 1px solid rgba(245,240,232,0.3);
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── BARBER POLE DIVIDER ── */
+    .pole-divider {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      max-width: 120px;
+      margin: 0 auto;
+    }
+    .pole-stripe { height: 4px; flex: 1; }
+    .pole-stripe:nth-child(1) { background: var(--gold); }
+    .pole-stripe:nth-child(2) { background: var(--white); }
+    .pole-stripe:nth-child(3) { background: #B02030; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 24px; }
+
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 40px;
+    }
+
+    /* ── CUTS / MENU ── */
+    #cuts { background: var(--charcoal); }
+
+    .cuts-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .cuts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .cut-card {
+      background: var(--black);
+      padding: 32px 28px;
+      border-left: 3px solid transparent;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .cut-card:hover { border-color: var(--gold); background: #141414; }
+
+    .cut-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .cut-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .cut-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .cut-price sup {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      vertical-align: super;
+      color: var(--gold-lt);
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    /* ── ADD-ONS ── */
+    #addons { background: var(--black); }
+    .addons-inner { max-width: 960px; margin: 0 auto; }
+
+    .addons-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .addon-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      padding-bottom: 14px;
+    }
+    .addon-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+    .addon-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── BOOK ── */
+    #book {
+      background: var(--gold);
+      text-align: center;
+    }
+    #book .section-label { color: rgba(0,0,0,0.45); }
+    #book .section-title { color: var(--black); margin-bottom: 12px; }
+    .book-sub {
+      color: rgba(0,0,0,0.6);
+      font-size: 1rem;
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+    .btn-dark {
+      background: var(--black);
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 20px 50px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-dark:hover { background: #1C1C1C; transform: translateY(-2px); }
+
+    .book-note {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: rgba(0,0,0,0.45);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── INFO ── */
+    #info { background: var(--charcoal); }
+    .info-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 40px;
+    }
+    .info-block h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .info-block p, .info-block li {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.8;
+      list-style: none;
+    }
+    .info-block strong { color: var(--cream); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(201,151,58,0.2);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: var(--gray);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">United Barbers</div>
+    <div class="nav-links">
+      <a href="#cuts">Services</a>
+      <a href="#info">Hours</a>
+      <a href="#book" class="nav-book">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Fort Wayne, Indiana · Est. United</p>
+    <h1 class="hero-title">
+      United<br><span>Barbers</span>
+    </h1>
+    <p class="hero-sub">Sharp cuts. Clean fades. No waiting on hold.</p>
+    <div class="hero-cta">
+      <a href="#book" class="btn-primary">Book Your Appointment</a>
+      <a href="#cuts" class="btn-ghost">See Services & Prices</a>
+    </div>
+  </section>
+
+  <!-- CUTS -->
+  <section id="cuts">
+    <div class="cuts-inner">
+      <p class="section-label reveal">The Menu</p>
+      <h2 class="section-title reveal">Cuts & Services</h2>
+      <div class="cuts-grid">
+
+        <div class="cut-card reveal">
+          <div class="badge">Most Popular</div>
+          <div class="cut-name">Classic Haircut</div>
+          <div class="cut-desc">Scissor or clipper cut with a full style finish. Clean, sharp, timeless.</div>
+          <div class="cut-price"><sup>$</sup>30</div>
+        </div>
+
+        <div class="cut-card reveal">
+          <div class="cut-name">Skin Fade</div>
+          <div class="cut-desc">Bald taper from skin to length. High, mid, or low — your call.</div>
+          <div class="cut-price"><sup>$</sup>35</div>
+        </div>
+
+        <div class="cut-card reveal">
+          <div class="cut-name">Fade + Design</div>
+          <div class="cut-desc">Fade of your choice with a custom line art or shave design.</div>
+          <div class="cut-price"><sup>$</sup>45</div>
+        </div>
+
+        <div class="cut-card reveal">
+          <div class="cut-name">Kids Cut</div>
+          <div class="cut-desc">For the young ones (12 and under). Clean cut, fast service.</div>
+          <div class="cut-price"><sup>$</sup>22</div>
+        </div>
+
+        <div class="cut-card reveal">
+          <div class="cut-name">Senior Cut</div>
+          <div class="cut-desc">Scissor cut for clients 60+. Respect in every pass of the comb.</div>
+          <div class="cut-price"><sup>$</sup>22</div>
+        </div>
+
+        <div class="cut-card reveal">
+          <div class="cut-name">Full Service</div>
+          <div class="cut-desc">Haircut + beard lineup + hot towel — the complete look, head to jaw.</div>
+          <div class="cut-price"><sup>$</sup>55</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD-ONS -->
+  <section id="addons">
+    <div class="addons-inner">
+      <p class="section-label reveal">Extras</p>
+      <h2 class="section-title reveal">Add-Ons</h2>
+      <div class="addons-list">
+        <div class="addon-item reveal"><span class="addon-name">Beard Lineup</span><span class="addon-price">$10</span></div>
+        <div class="addon-item reveal"><span class="addon-name">Full Beard Trim & Shape</span><span class="addon-price">$15</span></div>
+        <div class="addon-item reveal"><span class="addon-name">Hot Towel Shave</span><span class="addon-price">$20</span></div>
+        <div class="addon-item reveal"><span class="addon-name">Eyebrow Arch</span><span class="addon-price">$8</span></div>
+        <div class="addon-item reveal"><span class="addon-name">Edge Up / Line Up</span><span class="addon-price">$10</span></div>
+        <div class="addon-item reveal"><span class="addon-name">Hair Wash & Scalp</span><span class="addon-price">$12</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book">
+    <p class="section-label">Skip the Phone Tag</p>
+    <h2 class="section-title">Book Online.<br>Show Up Fresh.</h2>
+    <p class="book-sub">Pick your barber, pick your time. Done in 60 seconds. No calling required.</p>
+    <a href="https://squareup.com/appointments" target="_blank" class="btn-dark">Book My Appointment →</a>
+    <p class="book-note">Walk-ins welcome when available — but your spot isn't guaranteed.</p>
+  </section>
+
+  <!-- INFO -->
+  <section id="info">
+    <div class="info-inner">
+      <div class="info-block reveal">
+        <h3>Hours</h3>
+        <ul>
+          <li><strong>Mon – Fri</strong>&nbsp; 9 AM – 7 PM</li>
+          <li><strong>Saturday</strong>&nbsp;&nbsp; 8 AM – 6 PM</li>
+          <li><strong>Sunday</strong>&nbsp;&nbsp;&nbsp;&nbsp; 10 AM – 4 PM</li>
+        </ul>
+      </div>
+      <div class="info-block reveal">
+        <h3>Location</h3>
+        <p>
+          United Barbers Shop<br>
+          <strong>Fort Wayne, Indiana</strong><br><br>
+          <a href="https://maps.google.com" target="_blank" style="color:var(--gold);font-size:0.8rem;">Get Directions →</a>
+        </p>
+      </div>
+      <div class="info-block reveal">
+        <h3>Contact</h3>
+        <p>
+          <a href="tel:+12605550100" style="color:var(--cream);text-decoration:none;">(260) 555-0100</a><br>
+          <a href="mailto:info@unitedbarbers.com" style="color:var(--cream);text-decoration:none;">info@unitedbarbers.com</a>
+        </p>
+        <p style="margin-top:16px;">
+          <a href="#" style="color:var(--gold);font-size:0.8rem;">Instagram →</a>
+          &nbsp;
+          <a href="#" style="color:var(--gold);font-size:0.8rem;">Facebook →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">United Barbers</div>
+    <div class="footer-copy">© 2026 United Barbers Shop · Fort Wayne, IN · All rights reserved</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
